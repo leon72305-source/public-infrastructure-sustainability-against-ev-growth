@@ -23,6 +23,12 @@ To determine if the UK's 2030 EV adoption goal can be supported by relying on pu
 | **VEH0142**: Registered Plug-in Vehicles per Local Authority | Department for Transport (DfT) | Total Registered Plug-in Vehicles per Area (Quarterly) |
 
 ## Methods
+1. **Feature Engineering:** Lag features are utilized for `Total EVs`, `Total Chargers`, `EVs per Charger`, and `Deficit Flag`, which features are developed within each area with lags of 1, 2, and 4 quarters back, building up memories for the model. Targets are then utilized for next quarter's status by classifying `AT-RISK` or `SAFE` for the next quarter's EV and charger growth.
+2. **Time-Ordered Splitting:** Rows are split by target quarters, where training goes until 2025 Q2 and 2025 Q3 till 2026 Q2 is kept as a held-out test set. Therefore, validation is used across 4 folds inside the training period that is then validated on the next 2 quarters, ensuring that models are strictly training on set time period.
+3.  **Model Training:** Classification models (`Logistic Regression`, `Decision Tree`, `Random Forest`) predicts the next quarter's status and tuned based off cross-validated `PR AUC`, while Growth Models predict EV and Charger Growth by tuning on cross-validated `MAE`. With this, these models is compared with a simple baseline of persistence (next status equals this status) and the last-quarter baseline (next growth equals last quarter's growth).
+4. **Held-out Evaluation:** Classifiers are scored with `F1`, `PR AUC` to determine how well `AT-RISK` areas are ranked, and `ROC AUC` for how well `AT-RISK` and `SAFE` are separated. Growth models are then scored with `MAE` and `RMSE`, which penalizes large errors more.
+5. **Recursive Backtest:** Recursive backtest utilizes trained models to predict four quarters ahead from 2025 Q3 to 2026 Q2, which each prediction becomes the next step's lag features, which is when results are compared against actual history. `Random Forest` is then tested against persistence and the last-quarter baseline.
+6. **2030 Forecast:** `Random Forest` growth models are retrained on modelled rows to predict 18 quarters until 2030 Q4, with various rollout scenarios like slower (75%), modelled (100%), and faster (125%), to account for potential biases and changing real-rollout circumstances. Areas above 20 EVs per charger are then flagged AT-RISK, and the additional chargers needed are calculated.
 
 ## Key Results
 
@@ -65,6 +71,12 @@ To determine if the UK's 2030 EV adoption goal can be supported by relying on pu
 ├── README.md
 └── requirements.txt                                        # NOT DONE
 ```
+## How to Run
+1. Open the notebook in Google Colab or Apps that support Jupyter Notebooks.
+2. Update the `from google.colab import drive drive.mount("/content/drive/")` line depending if DataSet is uploaded to session files (delete the line) or uploaded to personal Google Drive (keep the line).
+3. Update `folder_path` in config cells to actual folder holding CSV dataset files.
+4. Users can then run the notebook to run the full data pipeline, analysis, and modelling.
+
 ## Limitations
 - Total EV numbers includes plug-in hybrids and company fleets, affecting massive EV-to-Charger ratios that are seen.
 - Total Charger numbers does not include at-home and workplace charging but only public chargers, so actual EV-to-charger ratios for each region might not be reflected.
