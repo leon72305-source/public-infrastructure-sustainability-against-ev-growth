@@ -58,7 +58,7 @@ To determine if the UK's 2030 EV adoption goal can be supported by relying on pu
 ## Recommendations
 - **Optimize Rollout Speed**: From the scenarios forecasted, 25% faster rollout enables 281 areas that fail to reach the 20:1 benchmark instead of 311 from the modelled pace. This signifies the importance of rollout speed to reduce the amount of areas that fail the benchmark.
 - **Early Rollout for Areas Close to Benchmark**: As the growth of areas with 40-80 EVs per charger from 31% to 56%, early rollout could focus on these areas that require fewer additional chargers rather than more severe ones, this helps in ensuring that more areas meet the benchmark before tackling areas with major deficit and large resource requirements.
-- **Focus on Large Deficit Regions**: As regions outside of London are responsible for additional chargers required, additional efforts should be put into its rollout speed, while these larger regions should still be monitored and kept within a steady rollout to maintain its 20:1 benchmark status.
+- **Maintain Rollout for Large-Middle Groups:** There is a large 40-80 EVs per charger group, with 204 areas needing 161,417 chargers, so steady rollout should be maintained to prevent further deficit severity.
 - **Checking on Fleet-Heavy Areas**: As areas with extreme deficits tend to be associated with company fleet and leasing registrations, infrastructure planning should be done by verifying amount of actual local EV adoption to prevent over-building when vehicles are not in local use.
 
 ## Repository Structure
