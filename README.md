@@ -13,8 +13,8 @@ This project focuses on determining if the UK's 2030 Clean Power Action Plan can
 To determine if the UK's 2030 EV adoption goal can be supported by relying on public chargers alone, so forecasting is done to identify areas under the 20:1 benchmark by 2030 Q4.
 
 ## Objectives
-- **RO1:** Create time-series forecasting model of EVs and public chargers for each area.
-- **RO2:** Create tables to list areas failing the 20:1 benchmark by 2030 Q4, as well as the amount of chargers required to meet the benchmark.
+- **RO1:** To evaluate if the growth rate of public charging infrastructure scales proportionally against cumulative electric vehicle adoption across UK local authorities. 
+- **RO2:** Identify regional gaps in the ratio of electric vehicles registered against public chargers to pinpoint at-risk regions across the UK.
 
 ## Data Sources
 | Dataset | Provider | Use |
